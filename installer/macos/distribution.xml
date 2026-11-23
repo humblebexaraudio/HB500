@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-    <title>Mission Pre 1.0.0</title>
+    <title>HB500 1.0.0</title>
     <organization>com.humblebexaraudio</organization>
     <welcome file="welcome.html" mime-type="text/html"/>
     <readme file="readme.html" mime-type="text/html"/>
@@ -15,16 +15,16 @@
         <line choice="vst3"/>
         <line choice="guide"/>
     </choices-outline>
-    <choice id="au" title="Audio Unit (Logic Pro, GarageBand, Ableton Live, Digital Performer)" description="Installs Mission Pre.component in /Library/Audio/Plug-Ins/Components.">
-        <pkg-ref id="com.humblebexaraudio.missionpre.au"/>
+    <choice id="au" title="Audio Unit (Logic Pro, GarageBand, Ableton Live, Digital Performer)" description="Installs HB500.component in /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="com.humblebexaraudio.hb500.au"/>
     </choice>
-    <choice id="vst3" title="VST3 (Ableton Live, Cubase, Reaper, Studio One, FL Studio, Bitwig)" description="Installs Mission Pre.vst3 in /Library/Audio/Plug-Ins/VST3.">
-        <pkg-ref id="com.humblebexaraudio.missionpre.vst3"/>
+    <choice id="vst3" title="VST3 (Ableton Live, Cubase, Reaper, Studio One, FL Studio, Bitwig)" description="Installs HB500.vst3 in /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="com.humblebexaraudio.hb500.vst3"/>
     </choice>
-    <choice id="guide" title="User Guide (PDF)" description="Installs the Mission Pre User Guide in /Applications/Humble Bexar Audio.">
-        <pkg-ref id="com.humblebexaraudio.missionpre.guide"/>
+    <choice id="guide" title="User Guide (PDF)" description="Installs the HB500 User Guide in /Applications/Humble Bexar Audio.">
+        <pkg-ref id="com.humblebexaraudio.hb500.guide"/>
     </choice>
-    <pkg-ref id="com.humblebexaraudio.missionpre.au">au.pkg</pkg-ref>
-    <pkg-ref id="com.humblebexaraudio.missionpre.vst3">vst3.pkg</pkg-ref>
-    <pkg-ref id="com.humblebexaraudio.missionpre.guide">guide.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.hb500.au">au.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.hb500.vst3">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.hb500.guide">guide.pkg</pkg-ref>
 </installer-gui-script>

@@ -1,19 +1,19 @@
-// Mission Pre — faceplate
+// HB500 — faceplate
 // Humble Bexar Audio
 //
-// All artwork is drawn live in code: the plate (black enamel or brushed metal), the rack slot and its
+// All artwork is drawn live in code: the plate (polished enamel or brushed metal), the rack slot and its
 // neighbouring modules, screen-printed lettering, knob scales, screws, knobs, LEDs, buttons and the VU.
 // Colours for each finish: ui::palette().  Plate textures: ui::makePlate().  Positions: namespace geo.
 
 #include "PluginEditor.h"
-#include "MissionFonts.h"
+#include "HB500Fonts.h"
 
 using namespace juce;
 
 // =====================================================================================  geometry
 namespace geo
 {
-    constexpr float W = (float) MissionPreEditor::kBaseW, H = (float) MissionPreEditor::kBaseH;
+    constexpr float W = (float) HB500Editor::kBaseW, H = (float) HB500Editor::kBaseH;
     const Rectangle<float> plate { 12.0f, 6.0f, 276.0f, 828.0f };
     const Point<float> screws[4] = { { 30, 22 }, { 270, 22 }, { 30, 818 }, { 270, 818 } };
     constexpr float screwR = 6.5f;
@@ -58,10 +58,14 @@ namespace ui
         Palette p;
         switch (f)
         {
-            case Finish::blackEnamel:
+            case Finish::enamelBlack:
                 p.base = Colour (0xff0c0c0e); p.ink = Colour (0xfff1eadb); p.inkSoft = Colour (0xffb9b2a4);
                 p.accent = Colour (0xffe0483a); p.capHi = Colour (0xffeef0f2); p.capLo = Colour (0xff8d9196);
                 p.screwHi = Colour (0xffe9ebee); p.screwLo = Colour (0xff6f7378); p.enamel = true; break;
+            case Finish::enamelCream:
+                p.base = Colour (0xffe9dfc6); p.ink = Colour (0xff1d1914); p.inkSoft = Colour (0xff4a4238);
+                p.accent = Colour (0xffb3281d); p.capHi = Colour (0xfff2f3f4); p.capLo = Colour (0xff8f9398);
+                p.screwHi = Colour (0xfff0f1f2); p.screwLo = Colour (0xff7a7e83); p.enamel = true; break;
             case Finish::silver:
                 p.base = Colour (0xffc6c8cb); p.ink = Colour (0xff111111); p.inkSoft = Colour (0xff2e2e2e);
                 p.accent = Colour (0xffb0261c); p.capHi = Colour (0xfff2f3f4); p.capLo = Colour (0xff92969b);
@@ -75,7 +79,7 @@ namespace ui
                 p.accent = Colour (0xffffe3a1); p.capHi = Colour (0xffe9c79a); p.capLo = Colour (0xff8a5a2e);
                 p.screwHi = Colour (0xffe8e4de); p.screwLo = Colour (0xff7a7069); break;
             case Finish::vintage:
-                p.base = Colour (0xffd4b783); p.ink = Colour (0xff2e1f0e); p.inkSoft = Colour (0xff4a3519);
+                p.base = Colour (0xffb9a06e); p.ink = Colour (0xff2e1f0e); p.inkSoft = Colour (0xff4a3519);
                 p.accent = Colour (0xff8e2b1a); p.capHi = Colour (0xfff0dcae); p.capLo = Colour (0xff8f7442);
                 p.screwHi = Colour (0xffe2d4b4); p.screwLo = Colour (0xff75613d); p.worn = true; break;
         }
@@ -85,9 +89,9 @@ namespace ui
     // ---------------------------------------------------------------- fonts (Fira Sans, SIL OFL)
     Typeface::Ptr typeface (int weight)
     {
-        static Typeface::Ptr bold   = Typeface::createSystemTypefaceFor (MissionFonts::FiraSansBold_ttf,     MissionFonts::FiraSansBold_ttfSize);
-        static Typeface::Ptr semi   = Typeface::createSystemTypefaceFor (MissionFonts::FiraSansSemiBold_ttf, MissionFonts::FiraSansSemiBold_ttfSize);
-        static Typeface::Ptr medium = Typeface::createSystemTypefaceFor (MissionFonts::FiraSansMedium_ttf,   MissionFonts::FiraSansMedium_ttfSize);
+        static Typeface::Ptr bold   = Typeface::createSystemTypefaceFor (HB500Fonts::FiraSansBold_ttf,     HB500Fonts::FiraSansBold_ttfSize);
+        static Typeface::Ptr semi   = Typeface::createSystemTypefaceFor (HB500Fonts::FiraSansSemiBold_ttf, HB500Fonts::FiraSansSemiBold_ttfSize);
+        static Typeface::Ptr medium = Typeface::createSystemTypefaceFor (HB500Fonts::FiraSansMedium_ttf,   HB500Fonts::FiraSansMedium_ttfSize);
         return weight >= 700 ? bold : weight >= 600 ? semi : medium;
     }
 
@@ -158,8 +162,10 @@ namespace ui
 
         if (p.enamel)
         {
-            // Gloss black enamel: deep base, orange-peel ripple, two soft-box reflections, a warm floor bounce.
+            // Polished enamel (black or cream): deep base, orange-peel ripple, two soft-box reflections, a warm floor bounce.
             ValueNoise peel (w, h, 5.0f * k, 77), peelBig (w, h, 40.0f * k, 78);
+            const bool light = p.base.getPerceivedBrightness() > 0.5f;
+            const float gloss = light ? 0.32f : 1.0f;          // a light enamel shows reflections more softly
             for (int y = 0; y < h; ++y)
             {
                 const float fy = (float) y / (float) h;
@@ -177,7 +183,13 @@ namespace ui
                               + 7.0f * std::exp (-std::pow (s2 / 0.08f, 2.0f));
                     // gloss falling off from the top, a faint warm bounce at the bottom
                     add += 14.0f * std::exp (-fy * 7.0f) + 6.0f * std::exp (-(1.0f - fy) * 14.0f);
-                    // fine orange-peel texture in the deep black
+                    add *= gloss;
+                    if (light)   // cream: a gentle shade toward the bottom and edges, so the gloss reads as depth
+                    {
+                        const float ex = jmin (fx, 1.0f - fx) * (float) w / k, ey = jmin (fy, 1.0f - fy) * (float) h / k;
+                        add -= 10.0f * fy + 9.0f * (1.0f - jlimit (0.0f, 1.0f, jmin (ex, ey) / 10.0f));
+                    }
+                    // fine orange-peel texture
                     add += peel.at ((float) x, (float) y) * 1.4f + peelBig.at ((float) x, (float) y) * 1.0f;
                     bd.setPixelColour (x, y, Colour (clamp8 (br + add * 0.97f), clamp8 (bgc + add), clamp8 (bb + add * 1.07f)));
                 }
@@ -193,7 +205,7 @@ namespace ui
                     column[(size_t) x] = 0.25f * column[(size_t) x - 1] + 0.5f * column[(size_t) x] + 0.25f * column[(size_t) x + 1];
 
             ValueNoise blotch (w, h, 26.0f * k, 91), wear (w, h, 9.0f * k, 92);
-            const float contrast = f == Finish::gunmetalBlue ? 0.9f : 1.0f;
+            const float contrast = f == Finish::gunmetalBlue ? 0.9f : f == Finish::vintage ? 0.75f : 1.0f;
 
             for (int y = 0; y < h; ++y)
             {
@@ -214,7 +226,7 @@ namespace ui
                         const float ex = jmin ((float) x, (float) (w - 1 - x)) / k, ey = jmin ((float) y, (float) (h - 1 - y)) / k;
                         const float edge = jmin (ex, ey);
                         const float dark = std::pow (1.0f - jlimit (0.0f, 1.0f, edge / 14.0f), 1.5f) * (0.6f + 0.4f * wear.at ((float) x, (float) y));
-                        r *= 1.0f - 0.30f * dark; gg *= 1.0f - 0.33f * dark; b *= 1.0f - 0.38f * dark;
+                        r *= 1.0f - 0.40f * dark; gg *= 1.0f - 0.44f * dark; b *= 1.0f - 0.50f * dark;
                         const float pat = jlimit (0.0f, 1.0f, (blotch.at ((float) x, (float) y) - 0.35f) * 2.0f) * 0.07f;
                         r += (120 - r) * pat; gg += (118 - gg) * pat; b += (84 - b) * pat;
                     }
@@ -281,7 +293,7 @@ namespace ui
 class KnobLook : public LookAndFeel_V4
 {
 public:
-    ui::Palette pal = ui::palette (Finish::blackEnamel);
+    ui::Palette pal = ui::palette (kDefaultFinish);
 
     void drawRotarySlider (Graphics& g, int x, int y, int w, int h, float pos, float a0, float a1, Slider&) override
     {
@@ -635,7 +647,7 @@ class PeakLed : public Component
 {
 public:
     bool lit = false;
-    ui::Palette pal = ui::palette (Finish::blackEnamel);
+    ui::Palette pal = ui::palette (kDefaultFinish);
     void paint (Graphics& g) override
     {
         auto b = getLocalBounds().toFloat();
@@ -649,12 +661,12 @@ class FinishSelector : public Component
 {
 public:
     std::function<void (Finish)> onPick;
-    Finish current = Finish::blackEnamel;
-    ui::Palette pal = ui::palette (Finish::blackEnamel);
+    Finish current = kDefaultFinish;
+    ui::Palette pal = ui::palette (kDefaultFinish);
 
-    static constexpr float sw = 14.0f, gap = 5.0f;
+    static constexpr float sw = 12.0f, gap = 5.0f;   // small circles
 
-    Rectangle<float> swatch (int i) const { return { (float) i * (sw + gap) + 1.0f, (getHeight() - sw) * 0.5f, sw, sw }; }
+    Rectangle<float> swatch (int i) const { return { (float) i * (sw + gap) + 2.0f, (getHeight() - sw) * 0.5f, sw, sw }; }
 
     void paint (Graphics& g) override
     {
@@ -663,22 +675,27 @@ public:
             const auto r = swatch (i);
             const auto p = ui::palette ((Finish) i);
             g.setColour (Colours::black.withAlpha (0.45f));
-            g.fillRoundedRectangle (r.translated (0.4f, 0.9f), 2.5f);
-            ColourGradient fill (p.base.brighter (p.enamel ? 0.9f : 0.35f), r.getX(), r.getY(), p.base.darker (0.25f), r.getRight(), r.getBottom(), false);
-            if (p.enamel) fill.addColour (0.35, p.base);
+            g.fillEllipse (r.translated (0.4f, 0.9f));
+            ColourGradient fill (p.base.brighter (p.enamel ? 0.6f : 0.35f), r.getX() + r.getWidth() * 0.3f, r.getY() + r.getHeight() * 0.25f,
+                                 p.base.darker (0.3f), r.getRight(), r.getBottom(), true);
             g.setGradientFill (fill);
-            g.fillRoundedRectangle (r, 2.5f);
-            g.setColour (Colours::white.withAlpha (0.35f));
-            g.drawRoundedRectangle (r.reduced (0.5f), 2.5f, 0.6f);
+            g.fillEllipse (r);
+            if (p.enamel)   // a glossy pin-point highlight on the enamel swatches
+            {
+                g.setColour (Colours::white.withAlpha (0.6f));
+                g.fillEllipse (Rectangle<float> (3.2f, 2.2f).withCentre (r.getCentre().translated (-2.0f, -2.6f)));
+            }
+            g.setColour (Colours::black.withAlpha (0.55f));
+            g.drawEllipse (r, 0.7f);
             if ((int) current == i)
             {
                 g.setColour (Colour (0xffffb000));
-                g.drawRoundedRectangle (r.expanded (2.2f), 3.5f, 1.6f);
+                g.drawEllipse (r.expanded (2.4f), 1.6f);
             }
         }
         const float textX = (float) kNumFinishes * (sw + gap) + 6.0f;
-        ui::printText (g, String (finishName (current)).toUpperCase(), { textX, 0.0f, (float) getWidth() - textX, (float) getHeight() },
-                       ui::font (9.0f, 700, 0.12f), pal.ink, Justification::centredLeft, pal.enamel);
+        ui::printText (g, String (finishShortName (current)).toUpperCase(), { textX, 0.0f, (float) getWidth() - textX, (float) getHeight() },
+                       ui::font (8.5f, 700, 0.10f), pal.ink, Justification::centredLeft, pal.enamel);
     }
 
     void mouseUp (const MouseEvent& e) override
@@ -698,7 +715,7 @@ public:
 class HelpButton : public Button
 {
 public:
-    ui::Palette pal = ui::palette (Finish::blackEnamel);
+    ui::Palette pal = ui::palette (kDefaultFinish);
     HelpButton() : Button ("? Instructions") { setMouseCursor (MouseCursor::PointingHandCursor); setTooltip ("Instructions"); }
     void paintButton (Graphics& g, bool over, bool down) override
     {
@@ -749,7 +766,7 @@ public:
         g.drawRoundedRectangle (r.reduced (0.5f), 6.0f, 1.0f);
         g.setColour (Colour (0xffffb23e));
         g.setFont (ui::font (14.0f, 700, 0.1f));
-        g.drawText ("MISSION PRE", r.removeFromTop (34).withTrimmedLeft (14), Justification::centredLeft, false);
+        g.drawText ("HB500", r.removeFromTop (34).withTrimmedLeft (14), Justification::centredLeft, false);
     }
     void resized() override
     {
@@ -773,9 +790,9 @@ public:
             "OUTPUT  \xe2\x88\x92" "24 to +12 dB\nLevel out of the module. Pull it down as you push GAIN to keep the track level steady.\n\n"
             "\xc3\x98  Polarity flip.   IN  Switches the module in (green) or out, click-free.\n\n"
             "Knobs: drag up/down, double-click for default, click the number to type a value.\n"
-            "FINISH: swatches at the bottom left (or right-click the faceplate).\n"
+            "FINISH: the round swatches at the bottom left (or right-click the faceplate).\n"
             "Resize from the bottom-right corner.\n\n"
-            "Full details: Mission Pre User Guide.pdf, installed in Humble Bexar Audio."));
+            "Full details: HB500 User Guide.pdf, installed in Humble Bexar Audio."));
     }
 private:
     TextEditor text;
@@ -786,9 +803,9 @@ private:
 class Faceplate : public Component, private AudioProcessorParameter::Listener
 {
 public:
-    explicit Faceplate (MissionPreProcessor& p) : proc (p)
+    explicit Faceplate (HB500Processor& p) : proc (p)
     {
-        setSize (MissionPreEditor::kBaseW, MissionPreEditor::kBaseH);
+        setSize (HB500Editor::kBaseW, HB500Editor::kBaseH);
 
         auto knob = [this] (Slider& s, const char* id, double def, const String& tip)
         {
@@ -913,6 +930,7 @@ public:
         paintRack (g);
 
         const auto P = geo::plate;
+        g.setOpacity (1.0f);   // drawImage uses the current colour's alpha; the rack shadow left it at 0.5
         g.drawImage (plateImage, P, RectanglePlacement::stretchToFit);
 
         // plate bevel
@@ -927,7 +945,7 @@ public:
 
         // ---- header
         ui::printText (g, "HUMBLE BEXAR AUDIO", { P.getX(), 32, P.getWidth(), 13 }, ui::font (10.5f, 700, 0.22f), pal.ink, Justification::centred, en);
-        ui::printText (g, "MISSION", { P.getX(), 48, P.getWidth(), 30 }, ui::font (28.0f, 700, 0.16f), pal.ink, Justification::centred, en);
+        ui::printText (g, "HB500", { P.getX(), 48, P.getWidth(), 30 }, ui::font (28.0f, 700, 0.16f), pal.ink, Justification::centred, en);
         ui::printText (g, "500 SERIES PREAMPLIFIER", { P.getX(), 79, P.getWidth(), 11 }, ui::font (8.5f, 600, 0.20f), pal.inkSoft, Justification::centred, en);
         g.setColour (pal.accent);
         g.fillRect (Rectangle<float> (118, 93, 64, 1.6f));
@@ -1015,10 +1033,10 @@ private:
     void parameterValueChanged (int, float) override { readoutsDirty = true; }
     void parameterGestureChanged (int, bool) override {}
 
-    MissionPreProcessor& proc;
+    HB500Processor& proc;
     KnobLook look;
-    ui::Palette pal = ui::palette (Finish::blackEnamel);
-    Finish currentFinish = Finish::blackEnamel;
+    ui::Palette pal = ui::palette (kDefaultFinish);
+    Finish currentFinish = kDefaultFinish;
     Image plateImage;
 
     Slider gain, tone, output;
@@ -1039,7 +1057,7 @@ private:
 };
 
 // =====================================================================================  editor
-MissionPreEditor::MissionPreEditor (MissionPreProcessor& p)
+HB500Editor::HB500Editor (HB500Processor& p)
     : AudioProcessorEditor (p), processor (p)
 {
     content = std::make_unique<Faceplate> (p);
@@ -1052,18 +1070,18 @@ MissionPreEditor::MissionPreEditor (MissionPreProcessor& p)
     startTimerHz (60);
 }
 
-MissionPreEditor::~MissionPreEditor() { stopTimer(); }
+HB500Editor::~HB500Editor() { stopTimer(); }
 
-void MissionPreEditor::resized()
+void HB500Editor::resized()
 {
     const float s = (float) getWidth() / (float) kBaseW;
     content->setTransform (AffineTransform::scale (s));
     content->setBounds (0, 0, kBaseW, kBaseH);
 }
 
-void MissionPreEditor::timerCallback() { content->tick(); }
+void HB500Editor::timerCallback() { content->tick(); }
 
-void MissionPreEditor::prepareForRender (Finish f, float vuDb, bool peakLit, bool showInstructions)
+void HB500Editor::prepareForRender (Finish f, float vuDb, bool peakLit, bool showInstructions)
 {
     stopTimer();
     content->tick();

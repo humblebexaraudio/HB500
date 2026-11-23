@@ -1,4 +1,4 @@
-// Mission Pre — DSP core (plain C++, no JUCE dependency)
+// HB500 — DSP core (plain C++, no JUCE dependency)
 // Humble Bexar Audio
 //
 // Signal path per channel (runs at the oversampled rate):
@@ -14,7 +14,7 @@
 #include <cmath>
 #include <cstdint>
 
-namespace mission
+namespace hb500
 {
 constexpr double kPi = 3.14159265358979323846;
 
@@ -293,4 +293,4 @@ private:
     double value = 0.0;
 };
 
-} // namespace mission
+} // namespace hb500

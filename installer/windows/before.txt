@@ -1,9 +1,9 @@
-Mission Pre 1.0.0 — Humble Bexar Audio
+HB500 1.0.0 — Humble Bexar Audio
 
 A 500-series style preamp module for your channel strip: GAIN drives a discrete gain stage and output transformer, TONE tilts the sound darker or brighter, OUTPUT sets the level, and an input VU meter with real VU ballistics shows what's coming in.
 
 This installer adds:
-  - the VST3 plug-in, in C:\Program Files\Common Files\VST3\Mission Pre.vst3
+  - the VST3 plug-in, in C:\Program Files\Common Files\VST3\HB500.vst3
   - a standalone app (optional)
   - the user guide (PDF) and Start menu shortcuts
 

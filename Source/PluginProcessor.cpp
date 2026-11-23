@@ -5,13 +5,24 @@ const char* finishName (Finish f)
 {
     switch (f)
     {
-        case Finish::blackEnamel:  return "Black Enamel";
         case Finish::silver:       return "Silver";
         case Finish::gunmetalBlue: return "Gunmetal Blue";
         case Finish::burntOrange:  return "Burnt Orange";
         case Finish::vintage:      return "Vintage";
+        case Finish::enamelCream:  return "Polished Enamel Cream";
+        case Finish::enamelBlack:  return "Polished Enamel Black";
     }
-    return "Black Enamel";
+    return "Polished Enamel Black";
+}
+
+const char* finishShortName (Finish f)
+{
+    switch (f)
+    {
+        case Finish::enamelCream: return "Enamel Cream";
+        case Finish::enamelBlack: return "Enamel Black";
+        default:                  return finishName (f);
+    }
 }
 
 namespace settings
@@ -19,7 +30,7 @@ namespace settings
     static juce::PropertiesFile::Options options()
     {
         juce::PropertiesFile::Options o;
-        o.applicationName = "Mission Pre";
+        o.applicationName = "HB500";
         o.folderName = "Humble Bexar Audio";
         o.filenameSuffix = ".settings";
         o.osxLibrarySubFolder = "Application Support";
@@ -28,17 +39,17 @@ namespace settings
 
     Finish loadDefaultFinish()
     {
-       #if MISSION_RENDER_ONLY
-        return Finish::blackEnamel;
+       #if HB500_RENDER_ONLY
+        return kDefaultFinish;
        #else
         juce::PropertiesFile file (options());
-        return (Finish) juce::jlimit (0, kNumFinishes - 1, file.getIntValue ("finish", 0));
+        return (Finish) juce::jlimit (0, kNumFinishes - 1, file.getIntValue ("finish", (int) kDefaultFinish));
        #endif
     }
 
     void saveDefaultFinish (Finish f)
     {
-       #if ! MISSION_RENDER_ONLY
+       #if ! HB500_RENDER_ONLY
         juce::PropertiesFile file (options());
         file.setValue ("finish", (int) f);
         file.saveIfNeeded();
@@ -48,11 +59,11 @@ namespace settings
     }
 }
 
-MissionPreProcessor::MissionPreProcessor()
+HB500Processor::HB500Processor()
     : AudioProcessor (BusesProperties()
                         .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                         .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "MissionPre", createLayout())
+      apvts (*this, nullptr, "HB500", createLayout())
 {
     pGain   = apvts.getRawParameterValue (ids::gain);
     pTone   = apvts.getRawParameterValue (ids::tone);
@@ -63,7 +74,7 @@ MissionPreProcessor::MissionPreProcessor()
     finish  = settings::loadDefaultFinish();
 }
 
-juce::AudioProcessorValueTreeState::ParameterLayout MissionPreProcessor::createLayout()
+juce::AudioProcessorValueTreeState::ParameterLayout HB500Processor::createLayout()
 {
     using namespace juce;
     std::vector<std::unique_ptr<RangedAudioParameter>> p;
@@ -101,13 +112,13 @@ juce::AudioProcessorValueTreeState::ParameterLayout MissionPreProcessor::createL
     return { p.begin(), p.end() };
 }
 
-float MissionPreProcessor::getVuReferenceDbfs() const
+float HB500Processor::getVuReferenceDbfs() const
 {
     static constexpr float refs[] = { -20.0f, -18.0f, -14.0f };
     return refs[juce::jlimit (0, 2, (int) pVuRef->load())];
 }
 
-bool MissionPreProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
+bool HB500Processor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
     const auto& out = layouts.getMainOutputChannelSet();
     if (out != juce::AudioChannelSet::mono() && out != juce::AudioChannelSet::stereo())
@@ -115,7 +126,7 @@ bool MissionPreProcessor::isBusesLayoutSupported (const BusesLayout& layouts) co
     return layouts.getMainInputChannelSet() == out;
 }
 
-void MissionPreProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
+void HB500Processor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     const int channels = juce::jmax (1, getTotalNumOutputChannels());
     oversampler = std::make_unique<juce::dsp::Oversampling<float>> (
@@ -133,7 +144,7 @@ void MissionPreProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
     lastVuRef = getVuReferenceDbfs();
 }
 
-void MissionPreProcessor::updateParameters()
+void HB500Processor::updateParameters()
 {
     preamp.setGainDb (pGain->load());
     preamp.setToneDb (pTone->load());
@@ -142,7 +153,7 @@ void MissionPreProcessor::updateParameters()
     preamp.setEngaged (pIn->load() > 0.5f);
 }
 
-void MissionPreProcessor::process (juce::AudioBuffer<float>& buffer, bool forceBypass)
+void HB500Processor::process (juce::AudioBuffer<float>& buffer, bool forceBypass)
 {
     juce::ScopedNoDenormals noDenormals;
     const int numCh = juce::jmin (buffer.getNumChannels(), getTotalNumOutputChannels());
@@ -169,8 +180,8 @@ void MissionPreProcessor::process (juce::AudioBuffer<float>& buffer, bool forceB
 
     juce::dsp::AudioBlock<float> block (buffer.getArrayOfWritePointers(), (size_t) numCh, (size_t) n);
     auto up = oversampler->processSamplesUp (block);
-    float* ptrs[mission::Preamp::kMaxChannels] = {};
-    const int upCh = juce::jmin ((int) up.getNumChannels(), mission::Preamp::kMaxChannels);
+    float* ptrs[hb500::Preamp::kMaxChannels] = {};
+    const int upCh = juce::jmin ((int) up.getNumChannels(), hb500::Preamp::kMaxChannels);
     for (int c = 0; c < upCh; ++c) ptrs[c] = up.getChannelPointer ((size_t) c);
     preamp.process (ptrs, upCh, (int) up.getNumSamples());
     oversampler->processSamplesDown (block);
@@ -178,24 +189,24 @@ void MissionPreProcessor::process (juce::AudioBuffer<float>& buffer, bool forceB
     peakLit.store (preamp.peakLit());
 }
 
-void MissionPreProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
+void HB500Processor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
     process (buffer, false);
 }
 
 // Host bypass: same path with the preamp switched out, so latency stays the same and it's click-free.
-void MissionPreProcessor::processBlockBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
+void HB500Processor::processBlockBypassed (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
     process (buffer, true);
 }
 
-void MissionPreProcessor::setFinish (Finish f)
+void HB500Processor::setFinish (Finish f)
 {
     finish = f;
     settings::saveDefaultFinish (f);
 }
 
-void MissionPreProcessor::getStateInformation (juce::MemoryBlock& dest)
+void HB500Processor::getStateInformation (juce::MemoryBlock& dest)
 {
     auto state = apvts.copyState();
     state.setProperty ("finish", (int) finish, nullptr);
@@ -203,7 +214,7 @@ void MissionPreProcessor::getStateInformation (juce::MemoryBlock& dest)
         copyXmlToBinary (*xml, dest);
 }
 
-void MissionPreProcessor::setStateInformation (const void* data, int size)
+void HB500Processor::setStateInformation (const void* data, int size)
 {
     if (auto xml = getXmlFromBinary (data, size))
     {
@@ -217,14 +228,14 @@ void MissionPreProcessor::setStateInformation (const void* data, int size)
     }
 }
 
-juce::AudioProcessorEditor* MissionPreProcessor::createEditor()
+juce::AudioProcessorEditor* HB500Processor::createEditor()
 {
-    return new MissionPreEditor (*this);
+    return new HB500Editor (*this);
 }
 
-#if ! MISSION_RENDER_ONLY
+#if ! HB500_RENDER_ONLY
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new MissionPreProcessor();
+    return new HB500Processor();
 }
 #endif

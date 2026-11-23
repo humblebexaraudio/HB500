@@ -8,24 +8,24 @@ else()
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum iOS version")
 endif()
 
-project(MissionPre VERSION 1.0.0 LANGUAGES C CXX)
+project(HB500 VERSION 1.0.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-option(MISSION_TESTS_ONLY "Build only the DSP tests (no JUCE download)" OFF)
-option(MISSION_RENDER_TOOL "Also build the headless faceplate renderer used for the guide's screenshots" OFF)
-set(MISSION_JUCE_DIR "" CACHE PATH "Use a local JUCE checkout instead of downloading it")
+option(HB500_TESTS_ONLY "Build only the DSP tests (no JUCE download)" OFF)
+option(HB500_RENDER_TOOL "Also build the headless faceplate renderer used for the guide's screenshots" OFF)
+set(HB500_JUCE_DIR "" CACHE PATH "Use a local JUCE checkout instead of downloading it")
 
 # ---------------------------------------------------------------- tests
-add_executable(mission_tests tests/core_test.cpp)
-target_include_directories(mission_tests PRIVATE Source)
-if(MISSION_TESTS_ONLY)
+add_executable(hb500_tests tests/core_test.cpp)
+target_include_directories(hb500_tests PRIVATE Source)
+if(HB500_TESTS_ONLY)
     return()
 endif()
 
 # ---------------------------------------------------------------- JUCE
-if(MISSION_JUCE_DIR)
-    add_subdirectory(${MISSION_JUCE_DIR} JUCE EXCLUDE_FROM_ALL)
+if(HB500_JUCE_DIR)
+    add_subdirectory(${HB500_JUCE_DIR} JUCE EXCLUDE_FROM_ALL)
 else()
     include(FetchContent)
     FetchContent_Declare(JUCE
@@ -43,24 +43,24 @@ elseif(APPLE)
 else()
     set(_default_formats "VST3;Standalone")
 endif()
-set(MISSION_FORMATS "${_default_formats}" CACHE STRING "Plug-in formats to build")
+set(HB500_FORMATS "${_default_formats}" CACHE STRING "Plug-in formats to build")
 
-set(BUNDLE_ID "com.humblebexaraudio.missionpre")
+set(BUNDLE_ID "com.humblebexaraudio.hb500")
 if(APPLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
     set(_copy_after_build TRUE)
 else()
     set(_copy_after_build FALSE)
 endif()
 
-juce_add_plugin(MissionPre
+juce_add_plugin(HB500
     COMPANY_NAME "Humble Bexar Audio"
     COMPANY_WEBSITE "https://humblebexaraudio.com"
     BUNDLE_ID ${BUNDLE_ID}
     PLUGIN_MANUFACTURER_CODE Hmbx          # keep the same in every version
     PLUGIN_CODE Msnp                       # keep the same in every version
-    PRODUCT_NAME "Mission Pre"
+    PRODUCT_NAME "HB500"
     DESCRIPTION "500-series style preamp: gain, tone, input VU"
-    FORMATS ${MISSION_FORMATS}
+    FORMATS ${HB500_FORMATS}
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
@@ -75,28 +75,28 @@ juce_add_plugin(MissionPre
     IPAD_SCREEN_ORIENTATIONS UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
     STATUS_BAR_HIDDEN TRUE)
 
-juce_add_binary_data(MissionPreFonts
-    HEADER_NAME MissionFonts.h
-    NAMESPACE MissionFonts
+juce_add_binary_data(HB500FontData
+    HEADER_NAME HB500Fonts.h
+    NAMESPACE HB500Fonts
     SOURCES
         Resources/fonts/FiraSans-Bold.ttf
         Resources/fonts/FiraSans-SemiBold.ttf
         Resources/fonts/FiraSans-Medium.ttf)
-set_target_properties(MissionPreFonts PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(HB500FontData PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-target_sources(MissionPre PRIVATE
+target_sources(HB500 PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp)
 
-target_compile_definitions(MissionPre PUBLIC
+target_compile_definitions(HB500 PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 
-target_link_libraries(MissionPre
+target_link_libraries(HB500
     PRIVATE
-        MissionPreFonts
+        HB500FontData
         juce::juce_audio_utils
         juce::juce_dsp
     PUBLIC
@@ -105,23 +105,23 @@ target_link_libraries(MissionPre
         juce::juce_recommended_warning_flags)
 
 # ---------------------------------------------------------------- screenshot renderer (dev tool)
-if(MISSION_RENDER_TOOL)
-    juce_add_console_app(MissionRender PRODUCT_NAME "MissionRender")
-    target_sources(MissionRender PRIVATE
+if(HB500_RENDER_TOOL)
+    juce_add_console_app(HB500Render PRODUCT_NAME "HB500Render")
+    target_sources(HB500Render PRIVATE
         tools/render_faceplate.cpp
         Source/PluginProcessor.cpp
         Source/PluginEditor.cpp)
-    target_compile_definitions(MissionRender PRIVATE
-        JucePlugin_Name="Mission Pre"
+    target_compile_definitions(HB500Render PRIVATE
+        JucePlugin_Name="HB500"
         JucePlugin_Manufacturer="Humble Bexar Audio"
         JucePlugin_VersionString="1.0.0"
         JucePlugin_IsSynth=0 JucePlugin_WantsMidiInput=0 JucePlugin_ProducesMidiOutput=0
         JucePlugin_IsMidiEffect=0 JucePlugin_EditorRequiresKeyboardFocus=0
-        MISSION_RENDER_ONLY=1
+        HB500_RENDER_ONLY=1
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_DISPLAY_SPLASH_SCREEN=0
         JUCE_ALSA=0 JUCE_JACK=0 JUCE_USE_XRANDR=0 JUCE_USE_XINERAMA=0 JUCE_USE_XSHM=0
         JUCE_USE_XCURSOR=0 JUCE_USE_XRENDER=0 JUCE_MODAL_LOOPS_PERMITTED=1)
-    target_link_libraries(MissionRender PRIVATE
-        MissionPreFonts juce::juce_audio_processors juce::juce_dsp juce::juce_gui_extra
+    target_link_libraries(HB500Render PRIVATE
+        HB500FontData juce::juce_audio_processors juce::juce_dsp juce::juce_gui_extra
         juce::juce_recommended_config_flags)
 endif()

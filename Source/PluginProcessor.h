@@ -1,7 +1,7 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
-#include "MissionDSP.h"
+#include "HB500DSP.h"
 
 namespace ids
 {
@@ -13,16 +13,19 @@ namespace ids
     inline constexpr const char* vuRef  = "vuref";
 }
 
-// Faceplate finishes. Black Enamel is the Mission Pre default.
-enum class Finish { blackEnamel = 0, silver, gunmetalBlue, burntOrange, vintage };
-constexpr int kNumFinishes = 5;
-const char* finishName (Finish f);
+// Faceplate finishes, in swatch order. Polished Enamel Black is the HB500 default.
+// The four metals are brushed; the two enamels are polished gloss.
+enum class Finish { silver = 0, gunmetalBlue, burntOrange, vintage, enamelCream, enamelBlack };
+constexpr int kNumFinishes = 6;
+constexpr Finish kDefaultFinish = Finish::enamelBlack;
+const char* finishName (Finish f);        // full name, e.g. "Polished Enamel Black"
+const char* finishShortName (Finish f);   // label beside the swatches, e.g. "Enamel Black"
 
-class MissionPreProcessor : public juce::AudioProcessor
+class HB500Processor : public juce::AudioProcessor
 {
 public:
-    MissionPreProcessor();
-    ~MissionPreProcessor() override = default;
+    HB500Processor();
+    ~HB500Processor() override = default;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -66,8 +69,8 @@ private:
     void updateParameters();
     void process (juce::AudioBuffer<float>&, bool forceBypass);
 
-    mission::Preamp preamp;
-    mission::VuMeter vu;
+    hb500::Preamp preamp;
+    hb500::VuMeter vu;
     std::unique_ptr<juce::dsp::Oversampling<float>> oversampler;
     static constexpr int kOversampleStages = 2;   // 4x
 
@@ -79,9 +82,9 @@ private:
     std::atomic<float>* pVuRef = nullptr;
     float lastVuRef = -1000.0f;
 
-    Finish finish = Finish::blackEnamel;
+    Finish finish = kDefaultFinish;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MissionPreProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HB500Processor)
 };
 
 // Remembers the last finish picked, for new instances.

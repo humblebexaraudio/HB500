@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# Builds dist/MissionPre-1.0.0-macOS.pkg from a Release build.
+# Builds dist/HB500-1.0.0-macOS.pkg from a Release build.
 # Optional signing/notarization (paid Apple Developer account):
 #   APP_CERT="Developer ID Application: Your Name (TEAMID)"
 #   INST_CERT="Developer ID Installer: Your Name (TEAMID)"
-#   NOTARY_PROFILE="missionpre-notary"   # from: xcrun notarytool store-credentials missionpre-notary
+#   NOTARY_PROFILE="hb500-notary"   # from: xcrun notarytool store-credentials hb500-notary
 set -euo pipefail
 
 VERSION="1.0.0"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-BUILD="${BUILD_DIR:-$ROOT/build}/MissionPre_artefacts/Release"
+BUILD="${BUILD_DIR:-$ROOT/build}/HB500_artefacts/Release"
 OUT="$ROOT/dist"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-AU="$BUILD/AU/Mission Pre.component"
-VST3="$BUILD/VST3/Mission Pre.vst3"
-GUIDE="$ROOT/docs/Mission Pre User Guide.pdf"
+AU="$BUILD/AU/HB500.component"
+VST3="$BUILD/VST3/HB500.vst3"
+GUIDE="$ROOT/docs/HB500 User Guide.pdf"
 for f in "$AU" "$VST3" "$GUIDE"; do
   [ -e "$f" ] || { echo "Missing: $f  (build Release first, see README)"; exit 1; }
 done
@@ -26,17 +26,17 @@ cp -R "$VST3" "$WORK/vst3/"
 cp "$GUIDE" "$WORK/guide/Humble Bexar Audio/"
 
 if [ -n "${APP_CERT:-}" ]; then
-  for b in "$WORK/au/Mission Pre.component" "$WORK/vst3/Mission Pre.vst3"; do
+  for b in "$WORK/au/HB500.component" "$WORK/vst3/HB500.vst3"; do
     codesign --force --deep --timestamp --options runtime --sign "$APP_CERT" "$b"
   done
 fi
 
-ID="com.humblebexaraudio.missionpre"
+ID="com.humblebexaraudio.hb500"
 pkgbuild --root "$WORK/au"    --install-location "/Library/Audio/Plug-Ins/Components" --identifier "$ID.au"    --version "$VERSION" "$WORK/au.pkg"
 pkgbuild --root "$WORK/vst3"  --install-location "/Library/Audio/Plug-Ins/VST3"       --identifier "$ID.vst3"  --version "$VERSION" "$WORK/vst3.pkg"
 pkgbuild --root "$WORK/guide" --install-location "/Applications"                      --identifier "$ID.guide" --version "$VERSION" "$WORK/guide.pkg"
 
-PKG="$OUT/MissionPre-$VERSION-macOS.pkg"
+PKG="$OUT/HB500-$VERSION-macOS.pkg"
 SIGN_ARGS=()
 [ -n "${INST_CERT:-}" ] && SIGN_ARGS=(--sign "$INST_CERT")
 productbuild --distribution "$ROOT/installer/macos/distribution.xml" \

@@ -1,10 +1,10 @@
-// Mission Pre — DSP core tests (no JUCE needed)
-#include "../Source/MissionDSP.h"
+// HB500 — DSP core tests (no JUCE needed)
+#include "../Source/HB500DSP.h"
 #include <cstdio>
 #include <vector>
 #include <string>
 
-using namespace mission;
+using namespace hb500;
 
 static int failures = 0, checks = 0;
 static void check (bool ok, const std::string& what, double value)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds docs/Mission Pre User Guide.pdf (Frazzler user-guide template).
+"""Builds docs/HB500 User Guide.pdf (Frazzler user-guide template).
 
     pip install reportlab
     python3 docs/make_user_guide.py
@@ -21,7 +21,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 IMG = os.path.join(HERE, "images")
-OUT = os.path.join(HERE, "Mission Pre User Guide.pdf")
+OUT = os.path.join(HERE, "HB500 User Guide.pdf")
 FONTS = os.path.join(ROOT, "Resources", "fonts")
 VERSION = "1.0.0"
 
@@ -104,7 +104,7 @@ def cover_page(c, doc):
     c.drawPath(p, stroke=0, fill=1)
     c.setFillColor(colors.HexColor("#efe8d8"))
     c.setFont("Fira-Bold", 11); c.drawString(0.8 * inch, H - 0.9 * inch, "HUMBLE BEXAR AUDIO")
-    c.setFont("Fira-Bold", 46); c.drawString(0.8 * inch, H - 1.75 * inch, "Mission Pre")
+    c.setFont("Fira-Bold", 46); c.drawString(0.8 * inch, H - 1.75 * inch, "HB500")
     c.setFillColor(colors.HexColor("#b9b2a4"))
     c.setFont("Fira-Semi", 15); c.drawString(0.82 * inch, H - 2.15 * inch, "500-series style preamp")
     c.setFont("Fira-Semi", 12); c.drawString(0.82 * inch, H - 2.62 * inch, "User Guide")
@@ -124,7 +124,7 @@ def cover_page(c, doc):
         c.drawImage(badge, 0.8 * inch, 0.8 * inch, 1.3 * inch, 1.3 * inch, mask="auto")
     # faceplate
     from reportlab.lib.utils import ImageReader
-    ir = ImageReader(os.path.join(IMG, "black-enamel.png")); iw, ih = ir.getSize()
+    ir = ImageReader(os.path.join(IMG, "enamel-black.png")); iw, ih = ir.getSize()
     h = H - 2.2 * inch; w = h * iw / ih
     c.drawImage(ir, W - w - 0.8 * inch, 1.1 * inch, w, h)
     c.restoreState()
@@ -135,7 +135,7 @@ def body_page(c, doc):
     c.setStrokeColor(RULE); c.setLineWidth(0.6)
     c.line(inch, H - 0.62 * inch, W - inch, H - 0.62 * inch)
     c.setFont("Fira-Bold", 8); c.setFillColor(SOFT)
-    c.drawString(inch, H - 0.55 * inch, "MISSION PRE  \u00b7  USER GUIDE")
+    c.drawString(inch, H - 0.55 * inch, "HB500  \u00b7  USER GUIDE")
     c.drawRightString(W - inch, H - 0.55 * inch, "HUMBLE BEXAR AUDIO")
     c.line(inch, 0.62 * inch, W - inch, 0.62 * inch)
     c.setFont("Fira", 8)
@@ -145,7 +145,7 @@ def body_page(c, doc):
 
 # ------------------------------------------------------------------ content
 def build():
-    doc = BaseDocTemplate(OUT, pagesize=letter, title="Mission Pre User Guide", author="Humble Bexar Audio",
+    doc = BaseDocTemplate(OUT, pagesize=letter, title="HB500 User Guide", author="Humble Bexar Audio",
                           subject="500-series style preamp plug-in", leftMargin=inch, rightMargin=inch,
                           topMargin=0.9 * inch, bottomMargin=0.85 * inch)
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
@@ -155,21 +155,21 @@ def build():
 
     # ---- 1 Welcome
     st += [P("Welcome", "h1"), Rule(), Spacer(1, 6),
-           P("Mission Pre is a preamp module in the 500-series tradition: one narrow, tall faceplate that sits at the top "
+           P("HB500 is a preamp module in the 500-series tradition: one narrow, tall faceplate that sits at the top "
              "of a channel strip and sets the sound of everything after it. Turn <b>GAIN</b> up and the signal pushes a "
              "discrete gain stage and an output transformer: clean and punchy at first, then thicker, then saturated, "
              "then clipping. <b>TONE</b> tilts the sound darker or brighter around 800 Hz. <b>OUTPUT</b> sets the level "
              "that leaves the module. An analog <b>VU meter</b> shows the level coming in, so you can set up every "
              "track the way an engineer sets up a console."),
-           P("The faceplate is gloss black enamel by default, with four brushed-metal alternatives. It is drawn live, "
+           P("The faceplate is polished black enamel by default. You can switch to polished cream enamel or one of four brushed-metal finishes. It is drawn live, "
              "so it stays sharp at any size."),
            P("What's in this guide", "h2"),
            table([["Section", "What it covers"],
-                  ["Installing", "macOS, Windows, iPhone and iPad, and finding Mission Pre in your DAW"],
+                  ["Installing", "macOS, Windows, iPhone and iPad, and finding HB500 in your DAW"],
                   ["Quick start", "Five steps from an empty insert to a good sound"],
                   ["The controls", "Every knob, switch, meter and light"],
                   ["The input VU meter", "Reading it, and choosing a reference level"],
-                  ["Faceplate finishes", "The five finishes and how to switch"],
+                  ["Faceplate finishes", "The six finishes and how to switch"],
                   ["Starting settings", "Settings for vocals, drums, bass, guitars and buses"],
                   ["Troubleshooting", "Common problems and fixes"],
                   ["Uninstalling", "Removing it from each system"],
@@ -181,7 +181,7 @@ def build():
     st += [P("Installing", "h1"), Rule(), Spacer(1, 6),
            P("macOS", "h2"),
            P("Requires macOS 12 Monterey (12.7.x) or later. Runs natively on Apple Silicon and Intel Macs."),
-           N(1, "Double-click <b>MissionPre-1.0.0-macOS.pkg</b>."),
+           N(1, "Double-click <b>HB500-1.0.0-macOS.pkg</b>."),
            N(2, "If macOS says it can't check the installer, open <b>System Settings \u2192 Privacy &amp; Security</b> "
                 "(on macOS 12: <b>System Preferences \u2192 Security &amp; Privacy</b>) and click <b>Open Anyway</b>. "
                 "You can also Control-click the file and choose <b>Open</b>."),
@@ -189,24 +189,24 @@ def build():
            N(4, "Restart your DAW."),
            Spacer(1, 4),
            table([["Item", "Installed to"],
-                  ["Audio Unit", "/Library/Audio/Plug-Ins/Components/Mission Pre.component"],
-                  ["VST3", "/Library/Audio/Plug-Ins/VST3/Mission Pre.vst3"],
-                  ["User guide", "/Applications/Humble Bexar Audio/Mission Pre User Guide.pdf"]],
+                  ["Audio Unit", "/Library/Audio/Plug-Ins/Components/HB500.component"],
+                  ["VST3", "/Library/Audio/Plug-Ins/VST3/HB500.vst3"],
+                  ["User guide", "/Applications/Humble Bexar Audio/HB500 User Guide.pdf"]],
                  [1.4 * inch, 5.1 * inch]),
            P("Windows", "h2"),
            P("Requires 64-bit Windows 10 or 11 and a VST3 host."),
-           N(1, "Double-click <b>MissionPre-1.0.0-Windows-Setup.exe</b>. If SmartScreen appears, click <b>More info \u2192 Run anyway</b>."),
+           N(1, "Double-click <b>HB500-1.0.0-Windows-Setup.exe</b>. If SmartScreen appears, click <b>More info \u2192 Run anyway</b>."),
            N(2, "Choose the parts to install: the VST3 plug-in (always), the standalone app and the user guide."),
            N(3, "Restart your DAW or run its plug-in rescan."),
            Spacer(1, 4),
            table([["Item", "Installed to"],
-                  ["VST3", "C:\\Program Files\\Common Files\\VST3\\Mission Pre.vst3"],
-                  ["Standalone, guide", "C:\\Program Files\\Humble Bexar Audio\\Mission Pre\\ (plus Start menu shortcuts)"]],
+                  ["VST3", "C:\\Program Files\\Common Files\\VST3\\HB500.vst3"],
+                  ["Standalone, guide", "C:\\Program Files\\Humble Bexar Audio\\HB500\\ (plus Start menu shortcuts)"]],
                  [1.4 * inch, 5.1 * inch]),
            P("iPhone and iPad", "h2"),
-           P("Mission Pre runs as an AUv3 effect on iOS and iPadOS. Install the app from TestFlight or the App Store "
+           P("HB500 runs as an AUv3 effect on iOS and iPadOS. Install the app from TestFlight or the App Store "
              "(or from Xcode if you build it yourself), open it once, then add it as an effect in GarageBand, Logic Pro "
-             "for iPad, AUM, Cubasis or any AUv3 host under <b>Audio Units \u2192 Humble Bexar Audio \u2192 Mission Pre</b>."),
+             "for iPad, AUM, Cubasis or any AUv3 host under <b>Audio Units \u2192 Humble Bexar Audio \u2192 HB500</b>."),
            KeepTogether([P("Finding it in your DAW", "h2"),
            table([["DAW", "Where to look", "DAW", "Where to look"],
                   ["Logic Pro", "Audio FX \u2192 Audio Units \u2192 Humble Bexar Audio", "Reaper", "FX browser \u2192 VST3 or AU"],
@@ -218,7 +218,7 @@ def build():
 
     # ---- 3 Quick start
     qs = S["bullet"]
-    steps = [N(1, "Insert Mission Pre in the <b>first slot</b> of a track, before EQ and compression, like the preamp at the top of a channel strip."),
+    steps = [N(1, "Insert HB500 in the <b>first slot</b> of a track, before EQ and compression, like the preamp at the top of a channel strip."),
              N(2, "Play the loudest part. Watch the <b>VU</b>: the needle should swing around <b>0</b>. If it hardly moves, "
                   "or slams into the red, click the meter to change the reference, or adjust the clip gain or track level feeding it."),
              N(3, "Raise <b>GAIN</b> until the sound thickens the way you like. When the <b>PEAK</b> light starts to flicker on the "
@@ -226,7 +226,7 @@ def build():
              N(4, "Pull <b>OUTPUT</b> down by about the same amount you turned GAIN up, so the track sits at the same level. "
                   "Then switch <b>IN</b> off and on to compare honestly."),
              N(5, "Shape the colour with <b>TONE</b>: right for more air and less weight, left for warmth.")]
-    shots = [Table([[img("black-enamel.png", 0.92 * inch), img("driven.png", 0.92 * inch)]], colWidths=[1.05 * inch, 1.05 * inch]),
+    shots = [Table([[img("enamel-black.png", 0.92 * inch), img("driven.png", 0.92 * inch)]], colWidths=[1.05 * inch, 1.05 * inch]),
              P("Left: everyday (GAIN +9, OUTPUT \u22124). Right: driven hard (GAIN +21, OUTPUT \u221214, polarity flipped); "
                "PEAK is lit.", "caption")]
     st += [P("Quick start", "h1"), Rule(), Spacer(1, 6),
@@ -238,15 +238,15 @@ def build():
 
     # ---- 4 Controls
     st += [P("The controls", "h1"), Rule(), Spacer(1, 6),
-           Table([[img("black-enamel.png", 2.15 * inch),
+           Table([[img("enamel-black.png", 2.15 * inch),
                    [P("From top to bottom, the module carries:"),
-                    B("<b>HUMBLE BEXAR AUDIO</b> and the <b>MISSION</b> nameplate"),
+                    B("<b>HUMBLE BEXAR AUDIO</b> and the <b>HB500</b> nameplate"),
                     B("the <b>input VU meter</b> and the <b>PEAK</b> light"),
                     B("<b>GAIN</b>, the large knob"),
                     B("<b>TONE</b>, between DARK and BRIGHT"),
                     B("<b>OUTPUT</b>, the small knob"),
                     B("the <b>\u00d8</b> (polarity) and <b>IN</b> push buttons, each with an LED"),
-                    B("the <b>finish swatches</b> (bottom left) and the <b>?</b> instructions button (bottom right)"),
+                    B("the small round <b>finish swatches</b> (bottom left) and the <b>?</b> instructions button (bottom right)"),
                     Spacer(1, 6),
                     P("Amber readouts under each knob show the exact value. <b>Drag</b> a knob up or down to turn it, "
                       "<b>double-click</b> to return it to its default, and <b>click the readout</b> to type a value."),
@@ -268,17 +268,17 @@ def build():
                    "(see the next section)."],
                   ["PEAK", "light", "Lights red when the gain stage comes within 3 dB of its limit, and holds for a quarter "
                    "second so you can see short peaks."],
-                  ["FINISH", "5 swatches", "Bottom left. Changes the look of the faceplate only."],
+                  ["FINISH", "6 round swatches", "Bottom left. Changes the look of the faceplate only."],
                   ["?", "button", "Opens short instructions on the faceplate. Click <b>Close</b> to hide them."]],
                  [0.95 * inch, 1.35 * inch, 4.2 * inch])]
 
     # ---- 5 VU
     st += [Spacer(1, 14), P("The input VU meter", "h1"), Rule(), Spacer(1, 6),
            P("A VU meter shows average level the way your ears hear loudness, not the instant peaks a digital meter shows. "
-             "Mission Pre's needle has standard VU ballistics: it takes about 300 ms to reach a new level and overshoots "
+             "HB500's needle has standard VU ballistics: it takes about 300 ms to reach a new level and overshoots "
              "it by about 1 %, so it moves smoothly and settles the way a hardware meter does."),
            P("It measures the signal <b>arriving at the plug-in</b>, before GAIN. That makes it a gain-staging tool: set the "
-             "level going into Mission Pre so the needle swings around 0, and you know every track starts from the same "
+             "level going into HB500 so the needle swings around 0, and you know every track starts from the same "
              "place, whatever you do with GAIN afterwards."),
            P("Choosing the reference", "h2"),
            P("0 VU corresponds to a digital level. Click anywhere on the meter to step through three references; the "
@@ -297,27 +297,28 @@ def build():
            PageBreak()]
 
     # ---- 6 Finishes
-    finishes = [("black-enamel.png", "Black Enamel (default)"), ("silver.png", "Silver"),
-                ("gunmetal-blue.png", "Gunmetal Blue"), ("burnt-orange.png", "Burnt Orange"), ("vintage.png", "Vintage")]
-    cells = [[img(f, 1.12 * inch) for f, _ in finishes], [P(n, "caption") for _, n in finishes]]
+    finishes = [("silver.png", "Silver"), ("gunmetal-blue.png", "Gunmetal Blue"), ("burnt-orange.png", "Burnt Orange"),
+                ("vintage.png", "Vintage"), ("enamel-cream.png", "Polished Enamel Cream"), ("enamel-black.png", "Polished Enamel Black (default)")]
+    cells = [[img(f, 0.95 * inch) for f, _ in finishes], [P(n, "caption") for _, n in finishes]]
     st += [P("Faceplate finishes", "h1"), Rule(), Spacer(1, 6),
-           P("Pick a finish with the five swatches at the <b>bottom left of the faceplate</b>, laid out as on SoftSpoken: "
-             "the selected swatch has an amber outline and its name is shown beside the swatches. You can also "
-             "right-click the faceplate, or click the MISSION nameplate, and choose from the menu."),
-           Table(cells, colWidths=[1.3 * inch] * 5),
+           P("Pick a finish with the six small round swatches at the <b>bottom left of the faceplate</b>. The selected swatch "
+             "has an amber ring and its name is shown beside the swatches. You can also right-click the faceplate, or click "
+             "the HB500 nameplate, and choose from the menu."),
+           Table(cells, colWidths=[1.083 * inch] * 6),
            Spacer(1, 8),
            table([["Finish", "Look", "Lettering", "Knob caps"],
-                  ["Black Enamel", "Deep gloss black enamel with soft reflections and a fine orange-peel texture", "Cream", "Aluminium"],
                   ["Silver", "Brushed aluminium", "Black", "Aluminium"],
                   ["Gunmetal Blue", "Dark blued steel, brushed", "White", "Blued steel"],
                   ["Burnt Orange", "Brushed burnt-orange metal", "White", "Bronze"],
-                  ["Vintage", "Aged champagne brass, darker worn edges and a light patina", "Dark brown", "Brass"]],
-                 [1.2 * inch, 3.1 * inch, 1.0 * inch, 1.2 * inch]),
+                  ["Vintage", "Aged champagne brass, brushed, with darker worn edges and a light patina", "Dark brown", "Brass"],
+                  ["Polished Enamel Cream", "Glossy cream enamel with soft reflections (not brushed)", "Black", "Aluminium"],
+                  ["Polished Enamel Black (default)", "Deep gloss black enamel with soft reflections and a fine orange-peel texture (not brushed)", "Cream", "Aluminium"]],
+                 [1.45 * inch, 2.85 * inch, 1.0 * inch, 1.2 * inch]),
            Spacer(1, 6),
            P("\"Humble Bexar Audio\" is printed at the top of every finish. The finish only changes the look, never the sound. "
              "It's saved with your session, and the last finish you choose becomes the default for new instances. "
-             "That default is kept in <font name='Fira-Semi'>~/Library/Application Support/Humble Bexar Audio/Mission Pre.settings</font> "
-             "on a Mac and <font name='Fira-Semi'>%APPDATA%\\Humble Bexar Audio\\Mission Pre.settings</font> on Windows."),
+             "That default is kept in <font name='Fira-Semi'>~/Library/Application Support/Humble Bexar Audio/HB500.settings</font> "
+             "on a Mac and <font name='Fira-Semi'>%APPDATA%\\Humble Bexar Audio\\HB500.settings</font> on Windows."),
            PageBreak()]
 
     # ---- 7 Starting settings
@@ -341,8 +342,8 @@ def build():
     # ---- 8 Troubleshooting
     st += [P("Troubleshooting", "h1"), Rule(), Spacer(1, 6),
            table([["Problem", "What to do"],
-                  ["Mission Pre doesn't appear in Logic", "Open <b>Logic Pro \u2192 Settings \u2192 Plug-in Manager</b>, find Humble Bexar Audio "
-                   "\u2192 Mission Pre and click <b>Reset &amp; Rescan Selection</b>. Then restart Logic."],
+                  ["HB500 doesn't appear in Logic", "Open <b>Logic Pro \u2192 Settings \u2192 Plug-in Manager</b>, find Humble Bexar Audio "
+                   "\u2192 HB500 and click <b>Reset &amp; Rescan Selection</b>. Then restart Logic."],
                   ["It doesn't appear in another DAW", "Run the DAW's plug-in rescan and make sure VST3 scanning is on. Check the files "
                    "are in the folders listed under Installing."],
                   ["macOS blocks the installer", "System Settings \u2192 Privacy &amp; Security \u2192 Open Anyway (macOS 12: System "
@@ -354,7 +355,7 @@ def build():
                   ["Everything is louder", "Turn OUTPUT down by about as much as you turned GAIN up."],
                   ["The low end gets woolly", "The output transformer saturates bass first. Lower GAIN a little or turn TONE toward Bright."],
                   ["No change in sound", "Check the IN LED is green and that the DAW isn't bypassing the plug-in. With GAIN at 0 and TONE "
-                   "Flat, Mission Pre is meant to be nearly transparent."],
+                   "Flat, HB500 is meant to be nearly transparent."],
                   ["The window is too big or small", "Drag the bottom-right corner. It keeps its proportions from 50 % to 150 %."],
                   ["iOS app stops opening", "Apps installed from Xcode with a free Apple account expire after 7 days. Reinstall, or use TestFlight."]],
                  [2.0 * inch, 4.5 * inch]),
@@ -364,15 +365,15 @@ def build():
     st += [P("Uninstalling", "h1"), Rule(), Spacer(1, 6),
            P("macOS", "h2"),
            P("Delete these items, then restart your DAW:"),
-           B("/Library/Audio/Plug-Ins/Components/Mission Pre.component"),
-           B("/Library/Audio/Plug-Ins/VST3/Mission Pre.vst3"),
-           B("/Applications/Humble Bexar Audio/Mission Pre User Guide.pdf"),
-           B("optional: ~/Library/Application Support/Humble Bexar Audio/Mission Pre.settings"),
+           B("/Library/Audio/Plug-Ins/Components/HB500.component"),
+           B("/Library/Audio/Plug-Ins/VST3/HB500.vst3"),
+           B("/Applications/Humble Bexar Audio/HB500 User Guide.pdf"),
+           B("optional: ~/Library/Application Support/Humble Bexar Audio/HB500.settings"),
            P("Windows", "h2"),
-           P("Open <b>Settings \u2192 Apps</b>, choose <b>Mission Pre</b> and click <b>Uninstall</b>, or use <b>Uninstall Mission Pre</b> "
-             "in the Start menu. To remove the saved finish too, delete %APPDATA%\\Humble Bexar Audio\\Mission Pre.settings."),
+           P("Open <b>Settings \u2192 Apps</b>, choose <b>HB500</b> and click <b>Uninstall</b>, or use <b>Uninstall HB500</b> "
+             "in the Start menu. To remove the saved finish too, delete %APPDATA%\\Humble Bexar Audio\\HB500.settings."),
            P("iPhone and iPad", "h2"),
-           P("Touch and hold the Mission Pre app icon and choose <b>Remove App</b>. The AUv3 effect is removed with it."),
+           P("Touch and hold the HB500 app icon and choose <b>Remove App</b>. The AUv3 effect is removed with it."),
            PageBreak(),
            P("Specifications", "h1"), Rule(), Spacer(1, 6),
            table([["Item", "Detail"],
@@ -389,7 +390,7 @@ def build():
                   ["Plug-in codes", "Manufacturer Hmbx, plug-in Msnp"]],
                  [1.6 * inch, 4.9 * inch]),
            Spacer(1, 12),
-           P("Mission Pre is an independent design inspired by classic 500-series preamp modules. It isn't affiliated with "
+           P("HB500 is an independent design inspired by classic 500-series preamp modules. It isn't affiliated with "
              "any hardware maker and doesn't use their names, artwork or code. Fira Sans is used under the SIL Open Font License.",
              "small")]
 

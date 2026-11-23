@@ -1,11 +1,11 @@
 // Headless faceplate renderer: draws the real editor into PNGs for the user guide and README.
-//   cmake -B build-render -DMISSION_RENDER_TOOL=ON && cmake --build build-render --target MissionRender
-//   ./build-render/MissionRender_artefacts/MissionRender docs/images
+//   cmake -B build-render -DHB500_RENDER_TOOL=ON && cmake --build build-render --target HB500Render
+//   ./build-render/HB500Render_artefacts/HB500Render docs/images
 #include <juce_gui_extra/juce_gui_extra.h>
 #include "../Source/PluginProcessor.h"
 #include "../Source/PluginEditor.h"
 
-static void setParam (MissionPreProcessor& p, const char* id, float value)
+static void setParam (HB500Processor& p, const char* id, float value)
 {
     auto* prm = p.apvts.getParameter (id);
     prm->setValueNotifyingHost (prm->convertTo0to1 (value));
@@ -20,26 +20,27 @@ int main (int argc, char** argv)
 
     struct Shot { Finish finish; const char* file; float gain, tone, out, vu; bool peak, help, phase; };
     const Shot shots[] = {
-        { Finish::blackEnamel,  "black-enamel.png",  9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
+        { Finish::enamelBlack,  "enamel-black.png",  9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
+        { Finish::enamelCream,  "enamel-cream.png",  9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::silver,       "silver.png",        9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::gunmetalBlue, "gunmetal-blue.png", 9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::burntOrange,  "burnt-orange.png",  9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::vintage,      "vintage.png",       9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
-        { Finish::blackEnamel,  "driven.png",       21.0f, -2.0f, -14.0f, 1.8f, true,  false, true  },
-        { Finish::blackEnamel,  "instructions.png",  0.0f,  0.0f,  0.0f, -20.0f, false, true, false },
+        { Finish::enamelBlack,  "driven.png",       21.0f, -2.0f, -14.0f, 1.8f, true,  false, true  },
+        { Finish::enamelBlack,  "instructions.png",  0.0f,  0.0f,  0.0f, -20.0f, false, true, false },
     };
 
     for (const auto& s : shots)
     {
-        MissionPreProcessor proc;
+        HB500Processor proc;
         setParam (proc, ids::gain, s.gain);
         setParam (proc, ids::tone, s.tone);
         setParam (proc, ids::output, s.out);
         setParam (proc, ids::phase, s.phase ? 1.0f : 0.0f);
 
         std::unique_ptr<juce::AudioProcessorEditor> ed (proc.createEditor());
-        auto* editor = dynamic_cast<MissionPreEditor*> (ed.get());
-        editor->setSize (MissionPreEditor::kBaseW, MissionPreEditor::kBaseH);
+        auto* editor = dynamic_cast<HB500Editor*> (ed.get());
+        editor->setSize (HB500Editor::kBaseW, HB500Editor::kBaseH);
         editor->prepareForRender (s.finish, s.vu, s.peak, s.help);
 
         auto img = editor->createComponentSnapshot (editor->getLocalBounds(), true, scale);
