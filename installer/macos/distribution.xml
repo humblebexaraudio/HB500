@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Mission Pre 1.0.0</title>
+    <organization>com.humblebexaraudio</organization>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <readme file="readme.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <allowed-os-versions>
+        <os-version min="12.0"/>
+    </allowed-os-versions>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="guide"/>
+    </choices-outline>
+    <choice id="au" title="Audio Unit (Logic Pro, GarageBand, Ableton Live, Digital Performer)" description="Installs Mission Pre.component in /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="com.humblebexaraudio.missionpre.au"/>
+    </choice>
+    <choice id="vst3" title="VST3 (Ableton Live, Cubase, Reaper, Studio One, FL Studio, Bitwig)" description="Installs Mission Pre.vst3 in /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="com.humblebexaraudio.missionpre.vst3"/>
+    </choice>
+    <choice id="guide" title="User Guide (PDF)" description="Installs the Mission Pre User Guide in /Applications/Humble Bexar Audio.">
+        <pkg-ref id="com.humblebexaraudio.missionpre.guide"/>
+    </choice>
+    <pkg-ref id="com.humblebexaraudio.missionpre.au">au.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.missionpre.vst3">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexaraudio.missionpre.guide">guide.pkg</pkg-ref>
+</installer-gui-script>

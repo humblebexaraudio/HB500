@@ -1,0 +1,8 @@
+Mission Pre is installed.
+
+1. Restart your DAW, or run its plug-in rescan (Ableton: Options > Preferences > Plug-ins > Rescan; FL Studio: Options > Manage plugins > Find plugins; Reaper: Options > Preferences > VST > Re-scan).
+2. Add it as an effect from Humble Bexar Audio > Mission Pre, first on the track.
+3. Set your input so the VU swings around 0 on the loud parts, then turn up GAIN for colour and pull OUTPUT down to keep the level steady.
+
+The user guide is in the Start menu under Humble Bexar Audio > Mission Pre.
+To remove it, use Settings > Apps, or "Uninstall Mission Pre" in the Start menu.
