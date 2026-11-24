@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
 
-# Universal binary, macOS 12 Monterey (12.7.x) or later. Must be set before project().
+# Universal binary for macOS 10.13 High Sierra or later (the oldest target current Xcode can build;
+# the Apple Silicon slice needs 11.0 and Xcode raises it for that slice automatically). Must be set before project().
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS version")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Universal binary")
 else()
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum iOS version")

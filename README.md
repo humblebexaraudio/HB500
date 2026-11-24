@@ -1,6 +1,6 @@
 # HB500 — 500-series style preamp by Humble Bexar Audio (AU / VST3 / AUv3 for macOS, Windows and iOS)
 
-An original preamp plug-in built as one module of a channel strip: a tall, narrow 500-series style faceplate in **polished black enamel** (with polished cream enamel and four brushed-metal finishes to choose from), with a **GAIN** control that drives a discrete gain stage and output transformer, a **TONE** tilt control, an **OUTPUT** trim, and an analog **VU meter on the input** with real VU ballistics.
+An original preamp plug-in built as one module of a channel strip: a tall, narrow 500-series style faceplate in **polished black enamel** (with polished cream enamel and six brushed-metal finishes to choose from), with a **GAIN** control that drives a discrete gain stage and output transformer, a **TONE** tilt control, an **OUTPUT** trim, and an analog **VU meter on the input** with real VU ballistics.
 
 ![HB500, Polished Enamel Black finish](docs/images/enamel-black.png)
 
@@ -21,12 +21,12 @@ An original preamp plug-in built as one module of a channel strip: a tall, narro
 | **IN** | on/off | Module in (green LED) or out. Out is a bit-exact pass-through at the same latency, with a click-free 15 ms crossfade. Host bypass uses the same path. |
 | **VU meter** | −20 to +3 VU | Input level. **Click it** to change the reference: 0 VU = −20, −18 (default) or −14 dBFS. The current one is printed on the meter face. |
 | **PEAK** | LED | Lights when the gain stage is within 3 dB of its rails; 250 ms hold. |
-| **FINISH** | 6 small round swatches, bottom left | Faceplate finish (see below). |
+| **FINISH** | 8 small round swatches, bottom left | Faceplate finish (see below). |
 | **?** | button | Opens the built-in instructions. |
 
 ## The panel
 The window is the HB500 module seated in a 500-series rack slot, with the edges of the neighbouring modules and the rack rails visible, so it reads as one part of a channel strip. Everything is drawn live in code:
-- a polished enamel plate (black or cream) with two soft-box reflections, a top sheen and fine orange-peel texture, or a brushed-metal plate for the four metal finishes
+- a polished enamel plate (black or cream) with two soft-box reflections, a top sheen and fine orange-peel texture, or a brushed-metal plate for the six metal finishes
 - **HUMBLE BEXAR AUDIO** printed at the top, the **HB500** nameplate and a red rule
 - a back-lit cream VU meter in a black bezel with a chrome lip, black and red scale, percentage scale, pivot hood, needle shadow and glass glare
 - black knurled knob skirts with a cream pointer line, under machined aluminium caps with an engraved indicator groove
@@ -35,7 +35,7 @@ The window is the HB500 module seated in a 500-series rack slot, with the edges 
 - four Phillips screws
 
 ### Faceplate finishes
-Choose a finish with the six small round **FINISH** swatches at the **bottom left of the faceplate**: the selected swatch has an amber ring and its short name is shown beside the swatches. Right-clicking the faceplate or clicking the HB500 nameplate gives the same choices. "Humble Bexar Audio" is on every finish. The four metal finishes are brushed; the two enamel finishes are polished gloss, not brushed:
+Choose a finish with the eight small round **FINISH** swatches at the **bottom left of the faceplate**: the selected swatch has an amber ring and its short name is shown beside the swatches. Right-clicking the faceplate or clicking the HB500 nameplate gives the same choices. "Humble Bexar Audio" is on every finish. The six metal finishes are brushed; the two enamel finishes are polished gloss, not brushed:
 
 | Finish | Look | Lettering | Knob caps |
 |---|---|---|---|
@@ -43,12 +43,16 @@ Choose a finish with the six small round **FINISH** swatches at the **bottom lef
 | **Gunmetal Blue** | Dark blued steel, brushed | White | Blued steel |
 | **Burnt Orange** | Brushed burnt-orange metal | White | Bronze |
 | **Vintage** | Aged champagne brass, brushed, darker worn edges, light patina | Dark brown | Brass |
+| **Glacier Blue** | Pale icy-blue brushed metal | Navy | Aluminium |
+| **Pecan** | Warm pecan-brown brushed metal | Cream | Bronze |
 | **Polished Enamel Cream** | Glossy cream enamel | Black | Aluminium |
 | **Polished Enamel Black** (default) | Deep gloss black enamel | Cream | Aluminium |
 
-| Silver | Gunmetal Blue | Burnt Orange | Vintage | Enamel Cream | Enamel Black |
-|---|---|---|---|---|---|
-| ![](docs/images/silver.png) | ![](docs/images/gunmetal-blue.png) | ![](docs/images/burnt-orange.png) | ![](docs/images/vintage.png) | ![](docs/images/enamel-cream.png) | ![](docs/images/enamel-black.png) |
+| Silver | Gunmetal Blue | Burnt Orange | Vintage |
+|---|---|---|---|
+| ![](docs/images/silver.png) | ![](docs/images/gunmetal-blue.png) | ![](docs/images/burnt-orange.png) | ![](docs/images/vintage.png) |
+| **Glacier Blue** | **Pecan** | **Enamel Cream** | **Enamel Black** |
+| ![](docs/images/glacier-blue.png) | ![](docs/images/pecan.png) | ![](docs/images/enamel-cream.png) | ![](docs/images/enamel-black.png) |
 
 The finish only changes the look. It's saved with your session, and the last finish you pick becomes the default for new instances. That default is stored in `~/Library/Application Support/Humble Bexar Audio/HB500.settings` (on Windows, `%APPDATA%\Humble Bexar Audio\HB500.settings`).
 
@@ -85,7 +89,7 @@ The build copies the plug-in here automatically:
 - `~/Library/Audio/Plug-Ins/VST3/HB500.vst3` (Ableton, Cubase, Reaper, Studio One, FL Studio, Bitwig…)
 - The standalone app is in `build/HB500_artefacts/Release/Standalone/`
 
-The binary is universal (Apple Silicon and Intel) and runs on **macOS 12 Monterey (12.7.x) or later**.
+The binary is universal (Apple Silicon and Intel) and runs on **macOS 10.13 High Sierra or later** (Intel Macs from 2017-era systems onward, and every Apple Silicon Mac).
 
 **Windows:** the same CMake project builds a VST3 and a standalone app with Visual Studio 2022 (`cmake -B build` then `cmake --build build --config Release`). AU is skipped automatically. To pick formats yourself, pass `-DHB500_FORMATS="VST3;Standalone"`.
 
@@ -129,9 +133,9 @@ cmake --build build-tests
 ```
 
 ## Making an installer to share
-After a Release build, run `./installer/macos/make_installer.sh`. It creates `dist/HB500-1.0.0-macOS.pkg`, which installs the AU and VST3 for all users plus the user guide in `/Applications/Humble Bexar Audio`. **Customize** lets people pick which of the three to install. The installer refuses macOS older than 12.
+After a Release build, run `./installer/macos/make_installer.sh`. It creates `dist/HB500-1.0.0-macOS.pkg`, which installs the AU and VST3 for all users plus the user guide in `/Applications/Humble Bexar Audio`. **Customize** lets people pick which of the three to install. The installer refuses macOS older than 10.13.
 
-- **Unsigned** (free): works, but macOS blocks it the first time. The other person has to Control-click it and choose Open, or go to **System Settings → Privacy & Security** (**System Preferences → Security & Privacy** on macOS 12) and click **Open Anyway**.
+- **Unsigned** (free): works, but macOS blocks it the first time. The other person has to Control-click it and choose Open, or go to **System Settings → Privacy & Security** (**System Preferences → Security & Privacy** on macOS 12 and earlier) and click **Open Anyway**.
 - **Signed and notarized** (paid Apple Developer account): no warnings. Create "Developer ID Application" and "Developer ID Installer" certificates, run `xcrun notarytool store-credentials hb500-notary` once, then set `APP_CERT`, `INST_CERT` and `NOTARY_PROFILE` (see the top of the script).
 
 **Windows:** after a Release build, run `iscc installer\windows\HB500.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)). It creates `dist\HB500-1.0.0-Windows-Setup.exe`, which installs the VST3 into `Common Files\VST3`, the standalone app, the user guide and Start menu shortcuts, and adds an uninstaller.

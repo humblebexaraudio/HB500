@@ -14,9 +14,9 @@ namespace ids
 }
 
 // Faceplate finishes, in swatch order. Polished Enamel Black is the HB500 default.
-// The four metals are brushed; the two enamels are polished gloss.
-enum class Finish { silver = 0, gunmetalBlue, burntOrange, vintage, enamelCream, enamelBlack };
-constexpr int kNumFinishes = 6;
+// The six metals are brushed; the two enamels are polished gloss.
+enum class Finish { silver = 0, gunmetalBlue, burntOrange, vintage, glacierBlue, pecan, enamelCream, enamelBlack };
+constexpr int kNumFinishes = 8;
 constexpr Finish kDefaultFinish = Finish::enamelBlack;
 const char* finishName (Finish f);        // full name, e.g. "Polished Enamel Black"
 const char* finishShortName (Finish f);   // label beside the swatches, e.g. "Enamel Black"

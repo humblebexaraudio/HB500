@@ -32,7 +32,7 @@ namespace geo
     const Rectangle<int> phaseBtn { 92, 728, 36, 26 };
     const Rectangle<int> inBtn    { 172, 728, 36, 26 };
 
-    const Rectangle<int> finish { 28, 770, 200, 24 };
+    const Rectangle<int> finish { 26, 770, 212, 24 };
     const Rectangle<int> help   { 240, 771, 24, 22 };
 
     constexpr float startAngle = -MathConstants<float>::pi * 150.0f / 180.0f;
@@ -58,6 +58,14 @@ namespace ui
         Palette p;
         switch (f)
         {
+            case Finish::glacierBlue:
+                p.base = Colour (0xffa9c3d4); p.ink = Colour (0xff0f1e2c); p.inkSoft = Colour (0xff2c4356);
+                p.accent = Colour (0xffb3281d); p.capHi = Colour (0xfff1f5f8); p.capLo = Colour (0xff8a9aa8);
+                p.screwHi = Colour (0xffeef2f5); p.screwLo = Colour (0xff7b8792); break;
+            case Finish::pecan:
+                p.base = Colour (0xff7e5235); p.ink = Colour (0xfff6ebdc); p.inkSoft = Colour (0xffe2cdb4);
+                p.accent = Colour (0xffffc98a); p.capHi = Colour (0xffe6c49a); p.capLo = Colour (0xff86593a);
+                p.screwHi = Colour (0xffe6e1da); p.screwLo = Colour (0xff76695f); break;
             case Finish::enamelBlack:
                 p.base = Colour (0xff0c0c0e); p.ink = Colour (0xfff1eadb); p.inkSoft = Colour (0xffb9b2a4);
                 p.accent = Colour (0xffe0483a); p.capHi = Colour (0xffeef0f2); p.capLo = Colour (0xff8d9196);
@@ -664,7 +672,7 @@ public:
     Finish current = kDefaultFinish;
     ui::Palette pal = ui::palette (kDefaultFinish);
 
-    static constexpr float sw = 12.0f, gap = 5.0f;   // small circles
+    static constexpr float sw = 11.0f, gap = 4.0f;   // small circles
 
     Rectangle<float> swatch (int i) const { return { (float) i * (sw + gap) + 2.0f, (getHeight() - sw) * 0.5f, sw, sw }; }
 
@@ -695,7 +703,7 @@ public:
         }
         const float textX = (float) kNumFinishes * (sw + gap) + 6.0f;
         ui::printText (g, String (finishShortName (current)).toUpperCase(), { textX, 0.0f, (float) getWidth() - textX, (float) getHeight() },
-                       ui::font (8.5f, 700, 0.10f), pal.ink, Justification::centredLeft, pal.enamel);
+                       ui::font (8.5f, 700, 0.06f), pal.ink, Justification::centredLeft, pal.enamel);
     }
 
     void mouseUp (const MouseEvent& e) override

@@ -114,7 +114,7 @@ def cover_page(c, doc):
              "in a module built for your channel strip.",
              "",
              "AU  \u00b7  VST3  \u00b7  AUv3",
-             "macOS 12.7 or later  \u00b7  Windows 10/11  \u00b7  iPhone & iPad",
+             "macOS 10.13 or later  \u00b7  Windows 10/11  \u00b7  iPhone & iPad",
              "", f"Version {VERSION}"]
     y = H - 3.1 * inch
     for ln in lines:
@@ -161,7 +161,7 @@ def build():
              "then clipping. <b>TONE</b> tilts the sound darker or brighter around 800 Hz. <b>OUTPUT</b> sets the level "
              "that leaves the module. An analog <b>VU meter</b> shows the level coming in, so you can set up every "
              "track the way an engineer sets up a console."),
-           P("The faceplate is polished black enamel by default. You can switch to polished cream enamel or one of four brushed-metal finishes. It is drawn live, "
+           P("The faceplate is polished black enamel by default. You can switch to polished cream enamel or one of six brushed-metal finishes. It is drawn live, "
              "so it stays sharp at any size."),
            P("What's in this guide", "h2"),
            table([["Section", "What it covers"],
@@ -169,7 +169,7 @@ def build():
                   ["Quick start", "Five steps from an empty insert to a good sound"],
                   ["The controls", "Every knob, switch, meter and light"],
                   ["The input VU meter", "Reading it, and choosing a reference level"],
-                  ["Faceplate finishes", "The six finishes and how to switch"],
+                  ["Faceplate finishes", "The eight finishes and how to switch"],
                   ["Starting settings", "Settings for vocals, drums, bass, guitars and buses"],
                   ["Troubleshooting", "Common problems and fixes"],
                   ["Uninstalling", "Removing it from each system"],
@@ -180,10 +180,10 @@ def build():
     # ---- 2 Installing
     st += [P("Installing", "h1"), Rule(), Spacer(1, 6),
            P("macOS", "h2"),
-           P("Requires macOS 12 Monterey (12.7.x) or later. Runs natively on Apple Silicon and Intel Macs."),
+           P("Requires macOS 10.13 High Sierra or later, so it runs on older Intel Macs as well as current ones. It runs natively on Apple Silicon and Intel Macs."),
            N(1, "Double-click <b>HB500-1.0.0-macOS.pkg</b>."),
            N(2, "If macOS says it can't check the installer, open <b>System Settings \u2192 Privacy &amp; Security</b> "
-                "(on macOS 12: <b>System Preferences \u2192 Security &amp; Privacy</b>) and click <b>Open Anyway</b>. "
+                "(on macOS 12 and earlier: <b>System Preferences \u2192 Security &amp; Privacy</b>) and click <b>Open Anyway</b>. "
                 "You can also Control-click the file and choose <b>Open</b>."),
            N(3, "Follow the steps. <b>Customize</b> on the Installation Type page lets you choose the Audio Unit, the VST3 and the guide."),
            N(4, "Restart your DAW."),
@@ -268,7 +268,7 @@ def build():
                    "(see the next section)."],
                   ["PEAK", "light", "Lights red when the gain stage comes within 3 dB of its limit, and holds for a quarter "
                    "second so you can see short peaks."],
-                  ["FINISH", "6 round swatches", "Bottom left. Changes the look of the faceplate only."],
+                  ["FINISH", "8 round swatches", "Bottom left. Changes the look of the faceplate only."],
                   ["?", "button", "Opens short instructions on the faceplate. Click <b>Close</b> to hide them."]],
                  [0.95 * inch, 1.35 * inch, 4.2 * inch])]
 
@@ -298,19 +298,24 @@ def build():
 
     # ---- 6 Finishes
     finishes = [("silver.png", "Silver"), ("gunmetal-blue.png", "Gunmetal Blue"), ("burnt-orange.png", "Burnt Orange"),
-                ("vintage.png", "Vintage"), ("enamel-cream.png", "Polished Enamel Cream"), ("enamel-black.png", "Polished Enamel Black (default)")]
-    cells = [[img(f, 0.95 * inch) for f, _ in finishes], [P(n, "caption") for _, n in finishes]]
+                ("vintage.png", "Vintage"), ("glacier-blue.png", "Glacier Blue"), ("pecan.png", "Pecan"),
+                ("enamel-cream.png", "Polished Enamel Cream"), ("enamel-black.png", "Polished Enamel Black (default)")]
+    cells = []
+    for row in (finishes[:4], finishes[4:]):
+        cells += [[img(f, 0.5 * inch) for f, _ in row], [P(n, "caption") for _, n in row]]
     st += [P("Faceplate finishes", "h1"), Rule(), Spacer(1, 6),
-           P("Pick a finish with the six small round swatches at the <b>bottom left of the faceplate</b>. The selected swatch "
+           P("Pick a finish with the eight small round swatches at the <b>bottom left of the faceplate</b>. The selected swatch "
              "has an amber ring and its name is shown beside the swatches. You can also right-click the faceplate, or click "
              "the HB500 nameplate, and choose from the menu."),
-           Table(cells, colWidths=[1.083 * inch] * 6),
+           Table(cells, colWidths=[1.625 * inch] * 4),
            Spacer(1, 8),
            table([["Finish", "Look", "Lettering", "Knob caps"],
                   ["Silver", "Brushed aluminium", "Black", "Aluminium"],
                   ["Gunmetal Blue", "Dark blued steel, brushed", "White", "Blued steel"],
                   ["Burnt Orange", "Brushed burnt-orange metal", "White", "Bronze"],
                   ["Vintage", "Aged champagne brass, brushed, with darker worn edges and a light patina", "Dark brown", "Brass"],
+                  ["Glacier Blue", "Pale icy-blue brushed metal", "Navy", "Aluminium"],
+                  ["Pecan", "Warm pecan-brown brushed metal", "Cream", "Bronze"],
                   ["Polished Enamel Cream", "Glossy cream enamel with soft reflections (not brushed)", "Black", "Aluminium"],
                   ["Polished Enamel Black (default)", "Deep gloss black enamel with soft reflections and a fine orange-peel texture (not brushed)", "Cream", "Aluminium"]],
                  [1.45 * inch, 2.85 * inch, 1.0 * inch, 1.2 * inch]),
@@ -346,7 +351,7 @@ def build():
                    "\u2192 HB500 and click <b>Reset &amp; Rescan Selection</b>. Then restart Logic."],
                   ["It doesn't appear in another DAW", "Run the DAW's plug-in rescan and make sure VST3 scanning is on. Check the files "
                    "are in the folders listed under Installing."],
-                  ["macOS blocks the installer", "System Settings \u2192 Privacy &amp; Security \u2192 Open Anyway (macOS 12: System "
+                  ["macOS blocks the installer", "System Settings \u2192 Privacy &amp; Security \u2192 Open Anyway (macOS 12 and earlier: System "
                    "Preferences \u2192 Security &amp; Privacy). Or Control-click the file and choose Open."],
                   ["Windows SmartScreen warning", "Click <b>More info \u2192 Run anyway</b>."],
                   ["The needle hardly moves", "The input is quiet for the reference. Click the meter for \u221220 dBFS, or raise the level feeding the track."],
@@ -378,7 +383,7 @@ def build():
            P("Specifications", "h1"), Rule(), Spacer(1, 6),
            table([["Item", "Detail"],
                   ["Formats", "AU and VST3 (macOS), VST3 and standalone (Windows), AUv3 (iOS/iPadOS)"],
-                  ["Systems", "macOS 12 Monterey (12.7.x) or later, universal (Apple Silicon + Intel); Windows 10/11 64-bit; iOS/iPadOS 12 or later"],
+                  ["Systems", "macOS 10.13 High Sierra or later, universal (Apple Silicon + Intel); Windows 10/11 64-bit; iOS/iPadOS 12 or later"],
                   ["Channels", "Mono or stereo"],
                   ["Sample rates", "44.1 kHz to 192 kHz"],
                   ["Processing", "4\u00d7 oversampled gain stage and transformer; 64-bit internal maths"],

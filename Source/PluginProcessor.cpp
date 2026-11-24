@@ -9,6 +9,8 @@ const char* finishName (Finish f)
         case Finish::gunmetalBlue: return "Gunmetal Blue";
         case Finish::burntOrange:  return "Burnt Orange";
         case Finish::vintage:      return "Vintage";
+        case Finish::glacierBlue:  return "Glacier Blue";
+        case Finish::pecan:        return "Pecan";
         case Finish::enamelCream:  return "Polished Enamel Cream";
         case Finish::enamelBlack:  return "Polished Enamel Black";
     }

@@ -25,6 +25,8 @@ int main (int argc, char** argv)
         { Finish::silver,       "silver.png",        9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::gunmetalBlue, "gunmetal-blue.png", 9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::burntOrange,  "burnt-orange.png",  9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
+        { Finish::glacierBlue,  "glacier-blue.png",  9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
+        { Finish::pecan,        "pecan.png",         9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::vintage,      "vintage.png",       9.0f,  1.5f, -4.0f, -1.5f, false, false, false },
         { Finish::enamelBlack,  "driven.png",       21.0f, -2.0f, -14.0f, 1.8f, true,  false, true  },
         { Finish::enamelBlack,  "instructions.png",  0.0f,  0.0f,  0.0f, -20.0f, false, true, false },
