@@ -40,7 +40,7 @@ jobs:
 
   macos:
     needs: [tests, guide]
-    runs-on: macos-14
+    runs-on: macos-15-intel
     env:
       HAS_CERT: ${{ secrets.MACOS_CERT_P12_BASE64 != '' }}
       HAS_NOTARY: ${{ secrets.NOTARY_PASSWORD != '' }}
@@ -112,7 +112,7 @@ jobs:
 
   ios:
     needs: tests
-    runs-on: macos-14
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Build AUv3 + app (unsigned, compile check)
