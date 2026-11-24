@@ -1,9 +1,9 @@
 ; HB500 — Windows installer (Inno Setup 6)
 ; After a Release build:  iscc installer\windows\HB500.iss
-; Creates dist\HB500-1.0.0-Windows-Setup.exe
+; Creates dist\HB500-1.1.0-Windows-Setup.exe
 
 #define AppName "HB500"
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 #define Company "Humble Bexar Audio"
 #define BuildDir "..\..\build\HB500_artefacts\Release"
 

@@ -9,7 +9,7 @@ else()
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum iOS version")
 endif()
 
-project(HB500 VERSION 1.0.0 LANGUAGES C CXX)
+project(HB500 VERSION 1.1.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -95,6 +95,13 @@ target_compile_definitions(HB500 PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 
+# Humble Bexar bear head logo for the faceplate label (Source/BexarLogo.h)
+juce_add_binary_data(HB500BexarLogoData HEADER_NAME BexarLogoData.h NAMESPACE BexarLogoData SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head.png
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head-cream.png)
+set_target_properties(HB500BexarLogoData PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(HB500 PRIVATE HB500BexarLogoData)
+
 target_link_libraries(HB500
     PRIVATE
         HB500FontData
@@ -108,6 +115,7 @@ target_link_libraries(HB500
 # ---------------------------------------------------------------- screenshot renderer (dev tool)
 if(HB500_RENDER_TOOL)
     juce_add_console_app(HB500Render PRODUCT_NAME "HB500Render")
+    target_link_libraries(HB500Render PRIVATE HB500BexarLogoData)
     target_sources(HB500Render PRIVATE
         tools/render_faceplate.cpp
         Source/PluginProcessor.cpp
@@ -115,7 +123,7 @@ if(HB500_RENDER_TOOL)
     target_compile_definitions(HB500Render PRIVATE
         JucePlugin_Name="HB500"
         JucePlugin_Manufacturer="Humble Bexar Audio"
-        JucePlugin_VersionString="1.0.0"
+        JucePlugin_VersionString="1.1.0"
         JucePlugin_IsSynth=0 JucePlugin_WantsMidiInput=0 JucePlugin_ProducesMidiOutput=0
         JucePlugin_IsMidiEffect=0 JucePlugin_EditorRequiresKeyboardFocus=0
         HB500_RENDER_ONLY=1

@@ -85,8 +85,8 @@ jobs:
         run: ./installer/macos/make_installer.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: HB500-1.0.0-macOS
-          path: dist/HB500-1.0.0-macOS.pkg
+          name: HB500-1.1.0-macOS
+          path: dist/HB500-1.1.0-macOS.pkg
 
   windows:
     needs: [tests, guide]
@@ -107,8 +107,8 @@ jobs:
           & $iscc installer\windows\HB500.iss
       - uses: actions/upload-artifact@v4
         with:
-          name: HB500-1.0.0-Windows-Setup
-          path: dist/HB500-1.0.0-Windows-Setup.exe
+          name: HB500-1.1.0-Windows-Setup
+          path: dist/HB500-1.1.0-Windows-Setup.exe
 
   ios:
     needs: tests
@@ -121,3 +121,29 @@ jobs:
           xcodebuild -project build-ios/HB500.xcodeproj -scheme HB500_Standalone \
             -configuration Release -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -quiet build
+
+  release:
+    # A pushed version tag (v1.1.0, …) attaches the installers and the user guide to that tag's GitHub release.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Publish the installers and guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          find assets -type f \( -name '*.pkg' -o -name '*.exe' -o -name '*.pdf' -o -name '*.zip' \) -print
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --verify-tag --title "${REPO#*/} ${TAG#v}" \
+              --notes "Installers and user guide for ${TAG#v}, built from ${GITHUB_SHA::7}."
+          fi
+          find assets -type f \( -name '*.pkg' -o -name '*.exe' -o -name '*.pdf' -o -name '*.zip' \) -print0 \
+            | xargs -0 gh release upload "$TAG" -R "$REPO" --clobber

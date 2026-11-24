@@ -21,9 +21,12 @@ from reportlab.pdfbase.ttfonts import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 IMG = os.path.join(HERE, "images")
+
+# Humble Bexar bear head icon, centred at the top of the cover page (Humble-Bexar-Logo-Options.md)
+BEAR_ICON = os.path.join(os.path.dirname(HERE), "Resources", "logo", "humble-bexar-bear-head-icon.png")
 OUT = os.path.join(HERE, "HB500 User Guide.pdf")
 FONTS = os.path.join(ROOT, "Resources", "fonts")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 pdfmetrics.registerFont(TTFont("Fira", os.path.join(FONTS, "FiraSans-Medium.ttf")))
 pdfmetrics.registerFont(TTFont("Fira-Semi", os.path.join(FONTS, "FiraSans-SemiBold.ttf")))
@@ -103,12 +106,12 @@ def cover_page(c, doc):
     p = c.beginPath(); p.moveTo(0, H * 0.62); p.lineTo(W, H * 0.92); p.lineTo(W, H * 1.0); p.lineTo(0, H * 0.70); p.close()
     c.drawPath(p, stroke=0, fill=1)
     c.setFillColor(colors.HexColor("#efe8d8"))
-    c.setFont("Fira-Bold", 11); c.drawString(0.8 * inch, H - 0.9 * inch, "HUMBLE BEXAR AUDIO")
-    c.setFont("Fira-Bold", 46); c.drawString(0.8 * inch, H - 1.75 * inch, "HB500")
+    c.setFont("Fira-Bold", 11); c.drawString(0.8 * inch, H - 1.9 * inch, "HUMBLE BEXAR AUDIO")
+    c.setFont("Fira-Bold", 46); c.drawString(0.8 * inch, H - 2.75 * inch, "HB500")
     c.setFillColor(colors.HexColor("#b9b2a4"))
-    c.setFont("Fira-Semi", 15); c.drawString(0.82 * inch, H - 2.15 * inch, "500-series style preamp")
-    c.setFont("Fira-Semi", 12); c.drawString(0.82 * inch, H - 2.62 * inch, "User Guide")
-    c.setStrokeColor(ACCENT); c.setLineWidth(3); c.line(0.82 * inch, H - 2.34 * inch, 2.4 * inch, H - 2.34 * inch)
+    c.setFont("Fira-Semi", 15); c.drawString(0.82 * inch, H - 3.15 * inch, "500-series style preamp")
+    c.setFont("Fira-Semi", 12); c.drawString(0.82 * inch, H - 3.62 * inch, "User Guide")
+    c.setStrokeColor(ACCENT); c.setLineWidth(3); c.line(0.82 * inch, H - 3.34 * inch, 2.4 * inch, H - 3.34 * inch)
     c.setFont("Fira", 10.5); c.setFillColor(colors.HexColor("#b9b2a4"))
     lines = ["Gain, tone and an input VU meter,",
              "in a module built for your channel strip.",
@@ -116,7 +119,7 @@ def cover_page(c, doc):
              "AU  \u00b7  VST3  \u00b7  AUv3",
              "macOS 10.13 or later  \u00b7  Windows 10/11  \u00b7  iPhone & iPad",
              "", f"Version {VERSION}"]
-    y = H - 3.1 * inch
+    y = H - 4.1 * inch
     for ln in lines:
         c.drawString(0.82 * inch, y, ln); y -= 15
     badge = os.path.join(ROOT, "Resources", "badge.png")
@@ -125,8 +128,10 @@ def cover_page(c, doc):
     # faceplate
     from reportlab.lib.utils import ImageReader
     ir = ImageReader(os.path.join(IMG, "enamel-black.png")); iw, ih = ir.getSize()
-    h = H - 2.2 * inch; w = h * iw / ih
+    h = H - 2.75 * inch; w = h * iw / ih
     c.drawImage(ir, W - w - 0.8 * inch, 1.1 * inch, w, h)
+    icon = 1.0 * inch
+    c.drawImage(BEAR_ICON, (W - icon) / 2, H - 0.3 * inch - icon, icon, icon, mask="auto")
     c.restoreState()
 
 def body_page(c, doc):
@@ -181,7 +186,7 @@ def build():
     st += [P("Installing", "h1"), Rule(), Spacer(1, 6),
            P("macOS", "h2"),
            P("Requires macOS 10.13 High Sierra or later, so it runs on older Intel Macs as well as current ones. It runs natively on Apple Silicon and Intel Macs."),
-           N(1, "Double-click <b>HB500-1.0.0-macOS.pkg</b>."),
+           N(1, "Double-click <b>HB500-1.1.0-macOS.pkg</b>."),
            N(2, "If macOS says it can't check the installer, open <b>System Settings \u2192 Privacy &amp; Security</b> "
                 "(on macOS 12 and earlier: <b>System Preferences \u2192 Security &amp; Privacy</b>) and click <b>Open Anyway</b>. "
                 "You can also Control-click the file and choose <b>Open</b>."),
@@ -195,7 +200,7 @@ def build():
                  [1.4 * inch, 5.1 * inch]),
            P("Windows", "h2"),
            P("Requires 64-bit Windows 10 or 11 and a VST3 host."),
-           N(1, "Double-click <b>HB500-1.0.0-Windows-Setup.exe</b>. If SmartScreen appears, click <b>More info \u2192 Run anyway</b>."),
+           N(1, "Double-click <b>HB500-1.1.0-Windows-Setup.exe</b>. If SmartScreen appears, click <b>More info \u2192 Run anyway</b>."),
            N(2, "Choose the parts to install: the VST3 plug-in (always), the standalone app and the user guide."),
            N(3, "Restart your DAW or run its plug-in rescan."),
            Spacer(1, 4),

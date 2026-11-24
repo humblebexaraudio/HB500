@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds dist/HB500-1.0.0-macOS.pkg from a Release build.
+# Builds dist/HB500-1.1.0-macOS.pkg from a Release build.
 # Optional signing/notarization (paid Apple Developer account):
 #   APP_CERT="Developer ID Application: Your Name (TEAMID)"
 #   INST_CERT="Developer ID Installer: Your Name (TEAMID)"
 #   NOTARY_PROFILE="hb500-notary"   # from: xcrun notarytool store-credentials hb500-notary
 set -euo pipefail
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="${BUILD_DIR:-$ROOT/build}/HB500_artefacts/Release"
 OUT="$ROOT/dist"

@@ -1,4 +1,4 @@
-HB500 1.0.0 — Humble Bexar Audio
+HB500 1.1.0 — Humble Bexar Audio
 
 A 500-series style preamp module for your channel strip: GAIN drives a discrete gain stage and output transformer, TONE tilts the sound darker or brighter, OUTPUT sets the level, and an input VU meter with real VU ballistics shows what's coming in.
 

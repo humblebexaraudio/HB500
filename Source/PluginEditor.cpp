@@ -7,6 +7,7 @@
 
 #include "PluginEditor.h"
 #include "HB500Fonts.h"
+#include "BexarLogo.h"
 
 using namespace juce;
 
@@ -952,7 +953,14 @@ public:
         const bool en = pal.enamel;
 
         // ---- header
-        ui::printText (g, "HUMBLE BEXAR AUDIO", { P.getX(), 32, P.getWidth(), 13 }, ui::font (10.5f, 700, 0.22f), pal.ink, Justification::centred, en);
+        {
+            // [bear] HUMBLE BEXAR AUDIO: cream-outline bear on Gunmetal Blue and Polished Enamel Black
+            const auto brandFont = ui::font (10.5f, 700, 0.22f);
+            const bool darkFinish = currentFinish == Finish::gunmetalBlue || currentFinish == Finish::enamelBlack;
+            const auto textArea = bexar::drawBearBeforeLabel (g, "HUMBLE BEXAR AUDIO", brandFont, { P.getX(), 32, P.getWidth(), 13 },
+                                                              Justification::centred, darkFinish);
+            ui::printText (g, "HUMBLE BEXAR AUDIO", textArea, brandFont, pal.ink, Justification::centred, en);
+        }
         ui::printText (g, "HB500", { P.getX(), 48, P.getWidth(), 30 }, ui::font (28.0f, 700, 0.16f), pal.ink, Justification::centred, en);
         ui::printText (g, "500 SERIES PREAMPLIFIER", { P.getX(), 79, P.getWidth(), 11 }, ui::font (8.5f, 600, 0.20f), pal.inkSoft, Justification::centred, en);
         g.setColour (pal.accent);
